@@ -16,14 +16,10 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Discord Bot"
-
-[[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "Lavalink Server"
+args = "Discord Bot (Railway-ready)"
 
 [[workflows.workflow]]
-name = "Discord Bot"
+name = "Discord Bot (Railway-ready)"
 author = "agent"
 
 [[workflows.workflow.tasks]]
@@ -32,18 +28,6 @@ args = "python bot.py"
 
 [workflows.workflow.metadata]
 outputType = "console"
-
-[[workflows.workflow]]
-name = "Lavalink Server"
-author = "agent"
-
-[workflows.workflow.metadata]
-outputType = "console"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "java -jar Lavalink.jar"
-waitForPort = 8080
 
 [[ports]]
 localPort = 8080
