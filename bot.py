@@ -23,20 +23,23 @@ class CountdownView(View):
         self.add_item(Button(label="Join", style=discord.ButtonStyle.green, custom_id="join"))
         self.add_item(Button(label="Leave", style=discord.ButtonStyle.red, custom_id="leave"))
         self.add_item(Button(label="Stop", style=discord.ButtonStyle.danger, custom_id="stop"))
-        for t in [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,90]:
+        for t in [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,95]:
             self.add_item(Button(label=f"c_{t}", style=discord.ButtonStyle.blurple, custom_id=f"c_{t}"))
         self.add_item(Button(label="_CASTLE-refill-in", style=discord.ButtonStyle.blurple, custom_id="castle"))
         self.add_item(Button(label="_CRE-RALLY", style=discord.ButtonStyle.blurple, custom_id="cre"))
         self.add_item(Button(label="_SGU-rally", style=discord.ButtonStyle.blurple, custom_id="sgu"))
 
 
-async def play_sound(guild):
+async def play_sound(guild, sound_file=None):
     if not guild.voice_client or not guild.voice_client.is_connected():
         print(f"⚠️ Bot is not in a voice channel. Press 'Join' button first.")
         return
     
-    if not os.path.exists(SOUND_FILE):
-        print(f"❌ Sound file '{SOUND_FILE}' not found.")
+    if sound_file is None:
+        sound_file = SOUND_FILE
+    
+    if not os.path.exists(sound_file):
+        print(f"❌ Sound file '{sound_file}' not found.")
         return
     
     try:
@@ -45,7 +48,7 @@ async def play_sound(guild):
         if vc.is_playing():
             vc.stop()
         
-        vc.play(discord.FFmpegPCMAudio(SOUND_FILE))
+        vc.play(discord.FFmpegPCMAudio(sound_file))
         while vc.is_playing():
             await asyncio.sleep(0.5)
         
@@ -55,7 +58,8 @@ async def play_sound(guild):
 
 async def run_countdown(guild, seconds):
     try:
-        await play_sound(guild)
+        countdown_audio = f"c_{seconds}.mp3"
+        await play_sound(guild, countdown_audio)
         
         await asyncio.sleep(seconds)
         
