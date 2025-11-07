@@ -10,15 +10,10 @@ CHANNEL_ID = int(os.getenv("CHANNEL_ID", "0"))
 VOICE_CHANNEL_NAME = os.getenv("VOICE_CHANNEL_NAME", "Battle Room")
 SOUND_FILE = os.getenv("SOUND_FILE", "ding.mp3")
 
-LAVALINK_HOST = os.getenv("LAVALINK_HOST", "us1.lavalink.creavite.co")
-try:
-    LAVALINK_PORT = int(os.getenv("LAVALINK_PORT", "20080"))
-except (ValueError, TypeError):
-    print("⚠️ LAVALINK_PORT is invalid, using default: 20080")
-    LAVALINK_PORT = 20080
-
-LAVALINK_PASSWORD = os.getenv("LAVALINK_PASSWORD", "auto.creavite.co")
-LAVALINK_SSL = os.getenv("LAVALINK_SSL", "false").lower() == "true"
+LAVALINK_HOST = "us1.lavalink.creavite.co"
+LAVALINK_PORT = 20080
+LAVALINK_PASSWORD = "auto.creavite.co"
+LAVALINK_SSL = False
 
 intents = discord.Intents.default()
 intents.message_content = True
