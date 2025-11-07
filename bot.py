@@ -95,26 +95,9 @@ async def on_ready():
         await channel.send("Controls for wos countdown:", view=CountdownView())
         print("✅ Buttons posted to channel successfully!")
         
-        voice_channel = discord.utils.get(channel.guild.voice_channels, name=VOICE_CHANNEL_NAME)
-        if voice_channel:
-            try:
-                print(f"🔄 Attempting to connect to voice channel: {VOICE_CHANNEL_NAME}")
-                vc = await asyncio.wait_for(
-                    voice_channel.connect(timeout=30, reconnect=True),
-                    timeout=40.0
-                )
-                print(f"✅ Auto-connected to voice channel: {VOICE_CHANNEL_NAME}")
-                await asyncio.sleep(1)
-                await play_sound(channel.guild, "join.mp3")
-                print(f"🔊 Played join.mp3 successfully")
-            except asyncio.TimeoutError:
-                print(f"❌ Voice connection timed out after 40 seconds")
-                print(f"⚠️ Auto-connect disabled. Use Join button manually.")
-            except Exception as e:
-                print(f"⚠️ Failed to auto-connect to voice: {type(e).__name__}: {e}")
-                print(f"⚠️ Auto-connect disabled. Use Join button manually.")
-        else:
-            print(f"❌ Voice channel '{VOICE_CHANNEL_NAME}' not found.")
+        print(f"⚠️ Auto-connect to voice disabled on Replit (UDP blocked)")
+        print(f"💡 Use the 'Join' button to attempt voice connection manually")
+        print(f"📌 For full voice support, deploy on: Railway.app, Fly.io, or VPS")
     else:
         print(f"❌ Channel not found. Check CHANNEL_ID: {CHANNEL_ID}")
 
@@ -140,22 +123,19 @@ async def on_interaction(interaction: discord.Interaction):
         if not voice_channel:
             await interaction.response.send_message(f"❌ Voice channel '{VOICE_CHANNEL_NAME}' not found.", ephemeral=True)
             return
-        
-        if interaction.guild.voice_client and interaction.guild.voice_client.is_connected():
-            await interaction.response.send_message("✅ Already connected to voice channel!", ephemeral=True)
+
+        await interaction.response.send_message(f"🔊 Connecting to {voice_channel.name}...", ephemeral=True)
+        try:
+            vc = await voice_channel.connect(timeout=5, reconnect=True)
+            print(f"✅ Connected to voice channel: {voice_channel.name}")
+            await asyncio.sleep(1)
             await play_sound(interaction.guild, "join.mp3")
-        else:
-            await interaction.response.send_message(f"🔊 Connecting to {voice_channel.name}...", ephemeral=True)
-            try:
-                if interaction.guild.voice_client:
-                    await interaction.guild.voice_client.disconnect(force=True)
-                vc = await voice_channel.connect(timeout=60, reconnect=True)
-                print(f"✅ Connected to voice channel: {voice_channel.name}")
-                await asyncio.sleep(1)
-                await play_sound(interaction.guild, "join.mp3")
-            except Exception as e:
-                print(f"❌ Failed to connect to voice: {e}")
-                await interaction.followup.send(f"❌ Failed to connect to voice channel: {e}", ephemeral=True)
+        except asyncio.TimeoutError:
+            print("❌ Voice connection timed out after 5 seconds.")
+            await interaction.followup.send("⚠️ Failed to connect to voice channel: timeout.", ephemeral=True)
+        except Exception as e:
+            print(f"❌ Failed to connect to voice: {e}")
+            await interaction.followup.send(f"❌ Failed to connect to voice channel: {e}", ephemeral=True)
     
     elif cid == "leave":
         if interaction.guild.voice_client:

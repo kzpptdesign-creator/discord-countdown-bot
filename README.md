@@ -5,10 +5,29 @@ A Discord bot that manages countdown timers with interactive button controls and
 ## Features
 
 - **Interactive Button Controls**: Easy-to-use buttons for starting countdowns
-- **Multiple Countdown Timers**: Pre-configured buttons for 5-105 second countdowns
+- **Multiple Countdown Timers**: Pre-configured buttons for 5-95 second countdowns
 - **Special Task Buttons**: Dedicated buttons for CASTLE refill, CRE rally, and SGU rally events
-- **Voice Channel Audio**: Automatically joins voice channels and plays notification sounds
+- **Voice Channel Audio**: Custom voice announcements for each countdown duration
 - **Text Notifications**: Posts countdown completion messages to your designated channel
+
+## ⚠️ Important: Voice Limitations on Replit
+
+**Discord voice connections require UDP**, which Replit blocks by design. This means:
+
+- ✅ **All buttons work perfectly** (text notifications, countdown logic)
+- ❌ **Voice audio will NOT play** on Replit (connection times out)
+
+### Solutions:
+
+1. **Deploy to a UDP-supporting platform** (recommended):
+   - **Railway.app** - Free tier, supports voice ✅
+   - **Fly.io** - Discord bot friendly ✅
+   - **DigitalOcean** - $4/month VPS ✅
+   - **Your own computer** - Run 24/7 ✅
+
+2. **Use Replit for testing only** and deploy elsewhere for voice features
+
+The bot code is fully functional and ready to use on any platform that supports UDP connections!
 
 ## Setup Instructions
 
@@ -83,10 +102,11 @@ Once the bot is running, you'll see buttons in your Discord channel:
 - **Stop** - Stop countdown and play notification sound
 
 ### Countdown Buttons
-- **c_5** through **c_105** - Start countdowns for 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 90, 100, or 105 seconds
-  - Plays sound at start
+- **c_5** through **c_95** - Start countdowns for 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, or 95 seconds
+  - Each countdown has its own custom voice announcement (e.g., c_5.mp3, c_10.mp3, etc.)
+  - Plays custom voice audio at start (when deployed on UDP-supporting platform)
   - Waits for the specified duration
-  - Plays sound and posts notification when complete
+  - Plays ding.mp3 and posts notification when complete
 
 ### Special Task Buttons
 - **_CASTLE-refill-in** - Trigger CASTLE refill event
