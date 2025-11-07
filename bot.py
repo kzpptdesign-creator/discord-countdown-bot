@@ -8,7 +8,7 @@ import os
 TOKEN = os.getenv("DISCORD_BOT_TOKEN")
 CHANNEL_ID = int(os.getenv("CHANNEL_ID", "0"))
 VOICE_CHANNEL_NAME = os.getenv("VOICE_CHANNEL_NAME", "Battle Room")
-SOUND_FILE = os.getenv("SOUND_FILE", "ding.ogg")
+SOUND_FILE = os.getenv("SOUND_FILE", "ding.wav")
 
 LAVALINK_HOST = "127.0.0.1"
 LAVALINK_PORT = 8080
@@ -68,7 +68,7 @@ async def play_sound(guild, sound_file=None):
 
 async def run_countdown(guild, seconds):
     try:
-        countdown_audio = f"c_{seconds}.ogg"
+        countdown_audio = f"c_{seconds}.wav"
         await play_sound(guild, countdown_audio)
         
         await asyncio.sleep(seconds)
@@ -125,8 +125,8 @@ async def on_ready():
                 vc: wavelink.Player = await voice_channel.connect(cls=wavelink.Player)
                 print(f"✅ Connected to voice channel: {VOICE_CHANNEL_NAME}")
                 await asyncio.sleep(1)
-                await play_sound(channel.guild, "join.ogg")
-                print(f"🔊 Played join.ogg successfully")
+                await play_sound(channel.guild, "join.wav")
+                print(f"🔊 Played join.wav successfully")
             except Exception as e:
                 print(f"⚠️ Failed to auto-join voice: {type(e).__name__}: {e}")
         else:
@@ -162,7 +162,7 @@ async def on_interaction(interaction: discord.Interaction):
             vc: wavelink.Player = await voice_channel.connect(cls=wavelink.Player)
             print(f"✅ Connected to voice channel: {voice_channel.name}")
             await asyncio.sleep(1)
-            await play_sound(interaction.guild, "join.ogg")
+            await play_sound(interaction.guild, "join.wav")
             await interaction.followup.send(f"✅ Joined {voice_channel.name}!", ephemeral=True)
         except Exception as e:
             print(f"❌ Failed to connect to voice: {e}")
@@ -171,7 +171,7 @@ async def on_interaction(interaction: discord.Interaction):
     elif cid == "leave":
         vc: wavelink.Player = interaction.guild.voice_client
         if vc:
-            await play_sound(interaction.guild, "leave.ogg")
+            await play_sound(interaction.guild, "leave.wav")
             await vc.disconnect()
             await interaction.response.send_message("👋 Left voice channel!", ephemeral=True)
         else:
@@ -187,10 +187,10 @@ async def on_interaction(interaction: discord.Interaction):
 
     elif cid == "castle":
         await interaction.response.send_message("🏰 CASTLE refill countdown triggered!", ephemeral=False)
-        await play_sound(interaction.guild, "CASTLE-refill-in.ogg")
+        await play_sound(interaction.guild, "CASTLE-refill-in.wav")
     elif cid == "cre":
         await interaction.response.send_message("🚀 CRE rally countdown triggered!", ephemeral=False)
-        await play_sound(interaction.guild, "CRE-RALLY.ogg")
+        await play_sound(interaction.guild, "CRE-RALLY.wav")
     elif cid == "sgu":
         await interaction.response.send_message("🧭 SGU rally countdown triggered!", ephemeral=False)
         await play_sound(interaction.guild)
