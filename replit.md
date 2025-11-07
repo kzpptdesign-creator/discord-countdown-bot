@@ -7,7 +7,7 @@ A Discord bot that provides interactive countdown timers with button controls an
 - **Status**: Fully functional on Replit (text features), voice requires migration to UDP-supporting platform
 - **Language**: Python 3.11
 - **Framework**: discord.py 2.6+
-- **Audio**: FFmpeg with PyNaCl for voice support (22 custom MP3 files)
+- **Audio**: FFmpeg with PyNaCl for voice support (17 custom MP3 files: c_5 through c_90)
 - **Limitation**: Replit blocks UDP connections required for Discord voice
 
 ## Recent Changes
@@ -15,7 +15,7 @@ A Discord bot that provides interactive countdown timers with button controls an
   - Installed Python 3.11, discord.py, PyNaCl, and FFmpeg
   - Created bot.py with countdown timer functionality
   - Added interactive button interface (Join, Leave, Stop, countdown timers)
-  - Implemented 17 countdown timers (c_5 through c_95 seconds)
+  - Implemented 17 countdown timers (c_5 through c_90 seconds)
   - Fixed Stop button to properly cancel active countdowns using asyncio task cancellation
   - Added 22 custom MP3 files: individual voice announcements for each countdown duration
   - Updated Join button with 5-second timeout for better UX

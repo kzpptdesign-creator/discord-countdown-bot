@@ -102,7 +102,7 @@ Once the bot is running, you'll see buttons in your Discord channel:
 - **Stop** - Stop countdown and play notification sound
 
 ### Countdown Buttons
-- **c_5** through **c_95** - Start countdowns for 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, or 95 seconds
+- **c_5** through **c_90** - Start countdowns for 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, or 90 seconds
   - Each countdown has its own custom voice announcement (e.g., c_5.mp3, c_10.mp3, etc.)
   - Plays custom voice audio at start (when deployed on UDP-supporting platform)
   - Waits for the specified duration
