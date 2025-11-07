@@ -8,11 +8,11 @@ lavalink:
   server:
     password: "youshallnotpass"
     sources:
-      youtube: true
-      bandcamp: true
-      soundcloud: true
-      twitch: true
-      vimeo: true
+      youtube: false
+      bandcamp: false
+      soundcloud: false
+      twitch: false
+      vimeo: false
       http: true
       local: true
     filters:

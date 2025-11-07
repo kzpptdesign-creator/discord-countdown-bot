@@ -4,7 +4,7 @@ expertMode = true
 
 [nix]
 channel = "stable-25_05"
-packages = ["ffmpeg", "libsodium"]
+packages = ["ffmpeg", "libsodium", "gcc-unwrapped"]
 
 [workflows]
 runButton = "Project"
@@ -48,3 +48,7 @@ waitForPort = 8080
 [[ports]]
 localPort = 8080
 externalPort = 8080
+
+[[ports]]
+localPort = 37129
+externalPort = 80
