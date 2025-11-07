@@ -31,9 +31,8 @@ class CountdownView(View):
 
 
 async def play_sound(guild):
-    voice_channel = discord.utils.get(guild.voice_channels, name=VOICE_CHANNEL_NAME)
-    if not voice_channel:
-        print(f"❌ Voice channel '{VOICE_CHANNEL_NAME}' not found.")
+    if not guild.voice_client or not guild.voice_client.is_connected():
+        print(f"⚠️ Bot is not in a voice channel. Press 'Join' button first.")
         return
     
     if not os.path.exists(SOUND_FILE):
@@ -41,12 +40,7 @@ async def play_sound(guild):
         return
     
     try:
-        if guild.voice_client:
-            if guild.voice_client.channel != voice_channel:
-                await guild.voice_client.move_to(voice_channel)
-            vc = guild.voice_client
-        else:
-            vc = await voice_channel.connect()
+        vc = guild.voice_client
         
         if vc.is_playing():
             vc.stop()
@@ -55,8 +49,6 @@ async def play_sound(guild):
         while vc.is_playing():
             await asyncio.sleep(0.5)
         
-    except discord.errors.ClientException as e:
-        print(f"⚠️ Already connected to a voice channel: {e}")
     except Exception as e:
         print(f"⚠️ Error while playing sound: {e}")
 
@@ -120,9 +112,27 @@ async def on_interaction(interaction: discord.Interaction):
         active_countdowns[interaction.guild.id] = task
 
     elif cid == "join":
-        await interaction.response.send_message("✅ Joined countdown!", ephemeral=True)
+        voice_channel = discord.utils.get(interaction.guild.voice_channels, name=VOICE_CHANNEL_NAME)
+        if not voice_channel:
+            await interaction.response.send_message(f"❌ Voice channel '{VOICE_CHANNEL_NAME}' not found.", ephemeral=True)
+            return
+        
+        if interaction.guild.voice_client:
+            if interaction.guild.voice_client.channel == voice_channel:
+                await interaction.response.send_message("✅ Already connected to voice channel!", ephemeral=True)
+            else:
+                await interaction.guild.voice_client.move_to(voice_channel)
+                await interaction.response.send_message(f"✅ Moved to {voice_channel.name}!", ephemeral=True)
+        else:
+            await voice_channel.connect()
+            await interaction.response.send_message(f"✅ Joined {voice_channel.name}!", ephemeral=True)
+    
     elif cid == "leave":
-        await interaction.response.send_message("👋 Left countdown!", ephemeral=True)
+        if interaction.guild.voice_client:
+            await interaction.guild.voice_client.disconnect()
+            await interaction.response.send_message("👋 Left voice channel!", ephemeral=True)
+        else:
+            await interaction.response.send_message("⚠️ Not in a voice channel.", ephemeral=True)
     elif cid == "stop":
         if interaction.guild.id in active_countdowns:
             task = active_countdowns[interaction.guild.id]

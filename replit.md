@@ -10,13 +10,17 @@ A Discord bot that provides interactive countdown timers with button controls an
 - **Audio**: FFmpeg with PyNaCl for voice support
 
 ## Recent Changes
-- **2025-11-07**: Initial project setup
+- **2025-11-07**: Initial project setup and deployment
   - Installed Python 3.11, discord.py, PyNaCl, and FFmpeg
   - Created bot.py with countdown timer functionality
   - Added interactive button interface (Join, Leave, Stop, countdown timers)
-  - Implemented voice channel audio notifications
+  - Implemented voice channel audio notifications with persistent connection
+  - Fixed Stop button to properly cancel active countdowns using asyncio task cancellation
+  - Updated Join/Leave buttons to control voice channel connection
+  - Bot now stays connected to voice channel between sounds for better performance
   - Generated sample ding.mp3 audio file
   - Created comprehensive README with setup instructions
+  - Successfully deployed and tested with user's Discord server
 
 ## Project Architecture
 
