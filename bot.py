@@ -32,7 +32,6 @@ class CountdownView(View):
 
 async def play_sound(guild, sound_file=None):
     if not guild.voice_client or not guild.voice_client.is_connected():
-        print(f"⚠️ Bot is not in a voice channel. Press 'Join' button first.")
         return
     
     if sound_file is None:
@@ -95,6 +94,18 @@ async def on_ready():
         await channel.send("Control buttons posted successfully.")
         await channel.send("Controls for wos countdown:", view=CountdownView())
         print("✅ Buttons posted to channel successfully!")
+        
+        voice_channel = discord.utils.get(channel.guild.voice_channels, name=VOICE_CHANNEL_NAME)
+        if voice_channel:
+            try:
+                await voice_channel.connect(timeout=60, reconnect=True)
+                print(f"✅ Auto-connected to voice channel: {VOICE_CHANNEL_NAME}")
+                await asyncio.sleep(1)
+                await play_sound(channel.guild, "join.mp3")
+            except Exception as e:
+                print(f"⚠️ Failed to auto-connect to voice: {e}")
+        else:
+            print(f"❌ Voice channel '{VOICE_CHANNEL_NAME}' not found.")
     else:
         print(f"❌ Channel not found. Check CHANNEL_ID: {CHANNEL_ID}")
 
