@@ -10,9 +10,9 @@ CHANNEL_ID = int(os.getenv("CHANNEL_ID", "0"))
 VOICE_CHANNEL_NAME = os.getenv("VOICE_CHANNEL_NAME", "Battle Room")
 SOUND_FILE = os.getenv("SOUND_FILE", "ding.mp3")
 
-LAVALINK_HOST = "us1.lavalink.creavite.co"
-LAVALINK_PORT = 20080
-LAVALINK_PASSWORD = "auto.creavite.co"
+LAVALINK_HOST = "127.0.0.1"
+LAVALINK_PORT = 8080
+LAVALINK_PASSWORD = "youshallnotpass"
 LAVALINK_SSL = False
 
 intents = discord.Intents.default()
