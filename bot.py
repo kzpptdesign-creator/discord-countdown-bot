@@ -98,12 +98,21 @@ async def on_ready():
         voice_channel = discord.utils.get(channel.guild.voice_channels, name=VOICE_CHANNEL_NAME)
         if voice_channel:
             try:
-                await voice_channel.connect(timeout=60, reconnect=True)
+                print(f"🔄 Attempting to connect to voice channel: {VOICE_CHANNEL_NAME}")
+                vc = await asyncio.wait_for(
+                    voice_channel.connect(timeout=30, reconnect=True),
+                    timeout=40.0
+                )
                 print(f"✅ Auto-connected to voice channel: {VOICE_CHANNEL_NAME}")
                 await asyncio.sleep(1)
                 await play_sound(channel.guild, "join.mp3")
+                print(f"🔊 Played join.mp3 successfully")
+            except asyncio.TimeoutError:
+                print(f"❌ Voice connection timed out after 40 seconds")
+                print(f"⚠️ Auto-connect disabled. Use Join button manually.")
             except Exception as e:
-                print(f"⚠️ Failed to auto-connect to voice: {e}")
+                print(f"⚠️ Failed to auto-connect to voice: {type(e).__name__}: {e}")
+                print(f"⚠️ Auto-connect disabled. Use Join button manually.")
         else:
             print(f"❌ Voice channel '{VOICE_CHANNEL_NAME}' not found.")
     else:
