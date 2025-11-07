@@ -14,6 +14,8 @@ intents.message_content = True
 intents.voice_states = True
 bot = commands.Bot(command_prefix="!", intents=intents)
 
+active_countdowns = {}
+
 
 class CountdownView(View):
     def __init__(self):
@@ -59,6 +61,28 @@ async def play_sound(guild):
         print(f"⚠️ Error while playing sound: {e}")
 
 
+async def run_countdown(guild, seconds):
+    try:
+        await play_sound(guild)
+        
+        await asyncio.sleep(seconds)
+        
+        channel = discord.utils.get(guild.text_channels, id=CHANNEL_ID)
+        if channel:
+            await channel.send(f"✅ Time's up for {seconds} seconds countdown!")
+        await play_sound(guild)
+        
+    except asyncio.CancelledError:
+        channel = discord.utils.get(guild.text_channels, id=CHANNEL_ID)
+        if channel:
+            await channel.send(f"🛑 Countdown cancelled!")
+        print(f"Countdown for {seconds} seconds was cancelled")
+        raise
+    finally:
+        if guild.id in active_countdowns:
+            del active_countdowns[guild.id]
+
+
 @bot.event
 async def on_ready():
     print(f"✅ Logged in as {bot.user}")
@@ -85,24 +109,28 @@ async def on_interaction(interaction: discord.Interaction):
 
     if cid and cid.startswith("c_"):
         seconds = int(cid.split("_")[1])
+        
+        if interaction.guild.id in active_countdowns:
+            await interaction.response.send_message("⚠️ A countdown is already running. Press Stop to cancel it first.", ephemeral=True)
+            return
+        
         await interaction.response.send_message(f"⏰ Countdown started for {seconds} seconds!", ephemeral=False)
-
-        await play_sound(interaction.guild)
-
-        await asyncio.sleep(seconds)
-
-        channel = discord.utils.get(interaction.guild.text_channels, id=CHANNEL_ID)
-        if channel:
-            await channel.send(f"✅ Time's up for {seconds} seconds countdown!")
-        await play_sound(interaction.guild)
+        
+        task = asyncio.create_task(run_countdown(interaction.guild, seconds))
+        active_countdowns[interaction.guild.id] = task
 
     elif cid == "join":
         await interaction.response.send_message("✅ Joined countdown!", ephemeral=True)
     elif cid == "leave":
         await interaction.response.send_message("👋 Left countdown!", ephemeral=True)
     elif cid == "stop":
-        await interaction.response.send_message("🛑 Countdown stopped.", ephemeral=False)
-        await play_sound(interaction.guild)
+        if interaction.guild.id in active_countdowns:
+            task = active_countdowns[interaction.guild.id]
+            task.cancel()
+            await interaction.response.send_message("🛑 Countdown stopped.", ephemeral=False)
+            await play_sound(interaction.guild)
+        else:
+            await interaction.response.send_message("⚠️ No active countdown to stop.", ephemeral=True)
 
     elif cid == "castle":
         await interaction.response.send_message("🏰 CASTLE refill countdown triggered!", ephemeral=False)
