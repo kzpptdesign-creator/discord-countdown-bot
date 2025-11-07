@@ -121,18 +121,21 @@ async def on_interaction(interaction: discord.Interaction):
             await interaction.response.send_message(f"❌ Voice channel '{VOICE_CHANNEL_NAME}' not found.", ephemeral=True)
             return
         
-        if interaction.guild.voice_client:
-            if interaction.guild.voice_client.channel == voice_channel:
-                await interaction.response.send_message("✅ Already connected to voice channel!", ephemeral=True)
-                await play_sound(interaction.guild, "join.mp3")
-            else:
-                await interaction.guild.voice_client.move_to(voice_channel)
-                await interaction.response.send_message(f"✅ Moved to {voice_channel.name}!", ephemeral=True)
-                await play_sound(interaction.guild, "join.mp3")
-        else:
-            await voice_channel.connect()
-            await interaction.response.send_message(f"✅ Joined {voice_channel.name}!", ephemeral=True)
+        if interaction.guild.voice_client and interaction.guild.voice_client.is_connected():
+            await interaction.response.send_message("✅ Already connected to voice channel!", ephemeral=True)
             await play_sound(interaction.guild, "join.mp3")
+        else:
+            await interaction.response.send_message(f"🔊 Connecting to {voice_channel.name}...", ephemeral=True)
+            try:
+                if interaction.guild.voice_client:
+                    await interaction.guild.voice_client.disconnect(force=True)
+                vc = await voice_channel.connect(timeout=60, reconnect=True)
+                print(f"✅ Connected to voice channel: {voice_channel.name}")
+                await asyncio.sleep(1)
+                await play_sound(interaction.guild, "join.mp3")
+            except Exception as e:
+                print(f"❌ Failed to connect to voice: {e}")
+                await interaction.followup.send(f"❌ Failed to connect to voice channel: {e}", ephemeral=True)
     
     elif cid == "leave":
         if interaction.guild.voice_client:
