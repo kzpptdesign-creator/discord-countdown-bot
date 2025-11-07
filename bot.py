@@ -124,15 +124,19 @@ async def on_interaction(interaction: discord.Interaction):
         if interaction.guild.voice_client:
             if interaction.guild.voice_client.channel == voice_channel:
                 await interaction.response.send_message("✅ Already connected to voice channel!", ephemeral=True)
+                await play_sound(interaction.guild, "join.mp3")
             else:
                 await interaction.guild.voice_client.move_to(voice_channel)
                 await interaction.response.send_message(f"✅ Moved to {voice_channel.name}!", ephemeral=True)
+                await play_sound(interaction.guild, "join.mp3")
         else:
             await voice_channel.connect()
             await interaction.response.send_message(f"✅ Joined {voice_channel.name}!", ephemeral=True)
+            await play_sound(interaction.guild, "join.mp3")
     
     elif cid == "leave":
         if interaction.guild.voice_client:
+            await play_sound(interaction.guild, "leave.mp3")
             await interaction.guild.voice_client.disconnect()
             await interaction.response.send_message("👋 Left voice channel!", ephemeral=True)
         else:
@@ -148,10 +152,10 @@ async def on_interaction(interaction: discord.Interaction):
 
     elif cid == "castle":
         await interaction.response.send_message("🏰 CASTLE refill countdown triggered!", ephemeral=False)
-        await play_sound(interaction.guild)
+        await play_sound(interaction.guild, "CASTLE-refill-in.mp3")
     elif cid == "cre":
         await interaction.response.send_message("🚀 CRE rally countdown triggered!", ephemeral=False)
-        await play_sound(interaction.guild)
+        await play_sound(interaction.guild, "CRE-RALLY.mp3")
     elif cid == "sgu":
         await interaction.response.send_message("🧭 SGU rally countdown triggered!", ephemeral=False)
         await play_sound(interaction.guild)
