@@ -23,7 +23,7 @@ class CountdownView(View):
         self.add_item(Button(label="Join", style=discord.ButtonStyle.green, custom_id="join"))
         self.add_item(Button(label="Leave", style=discord.ButtonStyle.red, custom_id="leave"))
         self.add_item(Button(label="Stop", style=discord.ButtonStyle.danger, custom_id="stop"))
-        for t in [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,90,100,105]:
+        for t in [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,90]:
             self.add_item(Button(label=f"c_{t}", style=discord.ButtonStyle.blurple, custom_id=f"c_{t}"))
         self.add_item(Button(label="_CASTLE-refill-in", style=discord.ButtonStyle.blurple, custom_id="castle"))
         self.add_item(Button(label="_CRE-RALLY", style=discord.ButtonStyle.blurple, custom_id="cre"))
