@@ -46,7 +46,7 @@ async def play_sound(guild, sound_file=None):
         if vc.is_playing():
             vc.stop()
         
-        source = discord.FFmpegPCMAudio(sound_file)
+        source = discord.FFmpegOpusAudio(sound_file)
         vc.play(source, after=lambda e: print(f"⚠️ Player error: {e}") if e else None)
         print(f"🔊 Playing {sound_file}")
         
