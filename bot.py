@@ -123,8 +123,6 @@ async def on_interaction(interaction: discord.Interaction):
         try:
             vc = await voice_channel.connect(timeout=5.0)
             print(f"✅ Connected to voice channel: {voice_channel.name}")
-            await asyncio.sleep(0.5)
-            await play_sound(interaction.guild, "audio/join.wav")
             await interaction.followup.send(f"✅ Joined {voice_channel.name}!", ephemeral=True)
         except Exception as e:
             print(f"❌ Failed to connect to voice: {e}")
@@ -133,8 +131,6 @@ async def on_interaction(interaction: discord.Interaction):
     elif cid == "leave":
         vc = interaction.guild.voice_client
         if vc:
-            await play_sound(interaction.guild, "audio/leave.wav")
-            await asyncio.sleep(1.5)
             await vc.disconnect()
             await interaction.response.send_message("👋 Left voice channel!", ephemeral=True)
         else:
@@ -144,7 +140,6 @@ async def on_interaction(interaction: discord.Interaction):
             task = active_countdowns[interaction.guild.id]
             task.cancel()
             await interaction.response.send_message("🛑 Countdown stopped.", ephemeral=False)
-            await play_sound(interaction.guild)
         else:
             await interaction.response.send_message("⚠️ No active countdown to stop.", ephemeral=True)
 
