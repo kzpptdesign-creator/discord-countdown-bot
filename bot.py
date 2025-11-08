@@ -139,6 +139,12 @@ async def on_interaction(interaction: discord.Interaction):
         if interaction.guild.id in active_countdowns:
             task = active_countdowns[interaction.guild.id]
             task.cancel()
+            
+            # Stop any playing audio
+            vc = interaction.guild.voice_client
+            if vc and vc.is_playing():
+                vc.stop()
+            
             await interaction.response.send_message("🛑 Countdown stopped.", ephemeral=False)
         else:
             await interaction.response.send_message("⚠️ No active countdown to stop.", ephemeral=True)
